@@ -75,6 +75,8 @@ describe("Cloudflare Worker Basic Authentication", () => {
     const csp = res.headers.get("Content-Security-Policy")
     expect(csp).toContain("default-src 'self'")
     expect(csp).toContain("https://challenges.cloudflare.com")
+    expect(csp).toContain("https://static.cloudflareinsights.com")
+    expect(csp).toContain("https://cloudflareinsights.com")
     expect(env.ASSETS.fetch).toHaveBeenCalledTimes(1)
   })
 

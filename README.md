@@ -253,3 +253,4 @@ GitHub リポジトリの `Settings > Secrets and variables > Actions` に以下
 | `BASIC_AUTH_PASS` | 本番 Basic 認証のパスワード | Cloudflare Worker Secret に自動同期 |
 | `VITE_TURNSTILE_SITE_KEY` | Cloudflare Turnstile の Site Key（クライアント側ウィジェット描画用） | Vite ビルド時に注入 |
 | `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile の Secret Key（Worker サーバー側 siteverify 検証用） | Cloudflare Worker Secret に自動同期 |
+| `VITE_CLOUDFLARE_WEB_ANALYTICS_TOKEN` | Cloudflare Web Analytics のビーコントークン（任意・未設定時はビーコン未注入） | Vite ビルド時に注入 |
