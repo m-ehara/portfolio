@@ -6,7 +6,7 @@
     ":timezone(Asia/Tokyo)",
     "schedule:weekends",
     ":label(deps)",
-    ":pinDevDependencies"
+    ":pinAllExceptPeerDependencies"
   ],
   "minimumReleaseAge": "14 days",
   "major": {
