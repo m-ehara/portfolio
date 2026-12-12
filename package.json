@@ -19,7 +19,7 @@
     "kv:put:remote": "node infra/sync-kv.ts"
   },
   "dependencies": {
-    "lucide-react": "1.87.0",
+    "lucide-react": "1.89.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
