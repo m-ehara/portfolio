@@ -15,8 +15,38 @@ const ignorePrivateDataPlugin = (): Plugin => ({
   },
 })
 
+const cloudflareWebAnalyticsPlugin = (): Plugin => {
+  let token = ""
+  return {
+    name: "cloudflare-web-analytics",
+    configResolved: (config) => {
+      token = (
+        process.env.VITE_CLOUDFLARE_WEB_ANALYTICS_TOKEN ??
+        config.env.VITE_CLOUDFLARE_WEB_ANALYTICS_TOKEN ??
+        ""
+      ).trim()
+    },
+    transformIndexHtml: () => {
+      if (!token) {
+        return []
+      }
+      return [
+        {
+          tag: "script",
+          attrs: {
+            defer: true,
+            src: "https://static.cloudflareinsights.com/beacon.min.js",
+            "data-cf-beacon": JSON.stringify({ token }),
+          },
+          injectTo: "body",
+        },
+      ]
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), ignorePrivateDataPlugin()],
+  plugins: [react(), ignorePrivateDataPlugin(), cloudflareWebAnalyticsPlugin()],
   server: {
     host: "0.0.0.0",
     port: 3000,

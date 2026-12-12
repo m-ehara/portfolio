@@ -29,7 +29,7 @@ compatibility: Requires Node.js >= 20, pnpm, and wrangler.
      ```
 
 3. **本番環境の認証情報・シークレット（Secret）の登録・更新**:
-   - 認証情報や検証キーはコードや `wrangler.jsonc` にハードコードせず、GitHub リポジトリの Actions Secrets（`BASIC_AUTH_USER` / `BASIC_AUTH_PASS` / `TURNSTILE_SECRET_KEY` およびビルド時の `VITE_TURNSTILE_SITE_KEY`）で一元管理します（`.github/workflows/deploy.yml` の `cloudflare/wrangler-action@v3` がデプロイ時に Worker シークレットを自動で Cloudflare Workers 側へ同期します）。
+   - 認証情報や検証キーはコードや `wrangler.jsonc` にハードコードせず、GitHub リポジトリの Actions Secrets（`BASIC_AUTH_USER` / `BASIC_AUTH_PASS` / `TURNSTILE_SECRET_KEY` およびビルド時の `VITE_TURNSTILE_SITE_KEY` / 任意の `VITE_CLOUDFLARE_WEB_ANALYTICS_TOKEN`）で一元管理します（`.github/workflows/deploy.yml` の `cloudflare/wrangler-action@v3` がデプロイ時に Worker シークレットを自動で Cloudflare Workers 側へ同期します）。
    - ローカルから手動で直接更新したい場合のみ、以下の CLI コマンドを使用します：
      ```bash
      pnpm exec wrangler secret put BASIC_AUTH_USER
