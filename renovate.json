@@ -42,6 +42,14 @@
         "major"
       ],
       "automerge": false
+    },
+    {
+      "description": "Group Vite and its React plugin updates together",
+      "matchPackageNames": [
+        "vite",
+        "@vitejs/plugin-react"
+      ],
+      "groupName": "vite"
     }
   ]
 }
