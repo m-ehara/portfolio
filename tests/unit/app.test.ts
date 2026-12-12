@@ -154,7 +154,7 @@ describe("App UI interactions & edge cases", () => {
     )
 
     const isolatedSkills = within(container)
-    const winBtn = isolatedSkills.getByRole("button", { name: /^Windows\b ★/i })
+    const winBtn = isolatedSkills.getByRole("button", { name: /^Windows\b\s*★/i })
     const winServerBtn = isolatedSkills.getByRole("button", {
       name: /^Windows Server\b/i,
     })
